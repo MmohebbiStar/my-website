@@ -595,9 +595,9 @@ section {
 /* ===== Gallery ===== */
 .gallery-grid {
     display: grid;
-    grid-template-columns: 1fr 2fr;
+    grid-template-columns: 1fr 1.6fr;
     gap: 1.2rem;
-    max-width: 900px;
+    max-width: 720px;
     margin: 0 auto;
     align-items: start;
 }
@@ -609,32 +609,32 @@ section {
     display: block;
     text-decoration: none;
     color: inherit;
-    height: fit-content;
 }
-.gallery-item-wide { grid-column: span 1; }
-.gallery-item-tall { grid-row: span 1; }
+.gallery-item-wide { grid-column: auto; }
+.gallery-item-tall { grid-row: auto; }
 
 .gallery-img {
     width: 100%;
-    height: auto;
+    height: 100%;
     position: relative;
     border-radius: 18px;
     overflow: hidden;
     transition: transform 0.5s ease;
     background-size: cover;
     background-position: center;
-    aspect-ratio: 720 / 538;
+    aspect-ratio: 3 / 4;
 }
-/* Portrait cards (like Parizad) */
+/* Parizad - 3:4 portrait, show face area (top crop) */
 .gallery-img[style*="gallery-parizad"] {
-    aspect-ratio: 800 / 1353;
-    background-position: center top;
+    aspect-ratio: 3 / 4;
+    background-position: center 15%;
 }
-/* Landscape cards */
+/* Toranj - landscape 16:10 */
 .gallery-item-hero .gallery-img {
     background-size: cover;
     background-position: center;
-    aspect-ratio: 720 / 538;
+    aspect-ratio: 16 / 10;
+    height: 100%;
 }
 
 .gallery-overlay {
@@ -1004,12 +1004,12 @@ section {
     .gallery-grid {
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
+        max-width: 600px;
     }
-    .gallery-item-wide { grid-column: span 1; }
-    .gallery-item-tall .gallery-img,
-    .gallery-item-hero .gallery-img {
-        height: auto;
-    }
+    .gallery-item-wide { grid-column: auto; }
+    .gallery-img { aspect-ratio: 3/4; }
+    .gallery-item-hero .gallery-img { aspect-ratio: 16/10; height: 100%; }
+    .gallery-img[style*="gallery-parizad"] { aspect-ratio: 3/4; background-position: center 15%; }
 
     .features-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1081,17 +1081,17 @@ section {
     .gallery-grid {
         grid-template-columns: 1fr;
         gap: 1rem;
-        max-width: 420px;
+        max-width: 320px;
     }
-    .gallery-item-wide { grid-column: span 1; }
-    .gallery-item-tall { grid-row: span 1; }
+    .gallery-item-wide { grid-column: auto; }
     .gallery-img,
-    .gallery-item-tall .gallery-img,
     .gallery-item-hero .gallery-img {
-        height: auto;
+        height: 100%;
+        aspect-ratio: 4 / 3;
     }
     .gallery-img[style*="gallery-parizad"] {
-        aspect-ratio: 800 / 1353;
+        aspect-ratio: 4 / 5;
+        background-position: center 15%;
     }
 
     .hero-stats { flex-wrap: wrap; gap: 1rem; }
