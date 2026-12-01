@@ -39,10 +39,26 @@
         });
         navMenu.querySelectorAll('.nav-link').forEach(link => {
             link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-                hamburger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+                closeMenu();
             });
         });
+
+        function closeMenu() {
+            navMenu.classList.remove('active');
+            hamburger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+        }
+
+        // Close menu when clicking outside of it (on backdrop / main page)
+        document.addEventListener('click', (e) => {
+            if (!navMenu.classList.contains('active')) return;
+            if (navMenu.contains(e.target) || hamburger.contains(e.target)) return;
+            closeMenu();
+        });
+
+        // Close menu when scrolling
+        window.addEventListener('scroll', () => {
+            if (navMenu.classList.contains('active')) closeMenu();
+        }, { passive: true });
     }
 
     // ===== Reveal =====
