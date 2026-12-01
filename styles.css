@@ -163,25 +163,26 @@ button { font-family: inherit; border: none; background: none; color: inherit; c
 }
 
 .logo-icon {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.6));
+    border-radius: 10px;
     transition: transform 0.3s ease, filter 0.3s ease;
     flex-shrink: 0;
+    overflow: hidden;
 }
 
-.logo-icon svg {
+.logo-icon img {
     width: 100%;
     height: 100%;
     display: block;
+    object-fit: contain;
 }
 
 .logo:hover .logo-icon {
-    transform: scale(1.12) rotate(-6deg);
-    filter: drop-shadow(0 0 18px rgba(99, 102, 241, 0.9));
+    transform: scale(1.1);
 }
 
 .nav-menu {

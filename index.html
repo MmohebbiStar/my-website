@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://prod.spline.design">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles.css?v=4.6">
+    <link rel="stylesheet" href="styles.css?v=4.7">
     <link rel="preload" as="image" href="images/about-photo.jpg" fetchpriority="high">
 </head>
 <body>
@@ -23,34 +23,8 @@
     <!-- Header -->
     <header class="header" id="header">
         <nav class="nav-container">
-            <a href="#" class="logo">
-                <span class="logo-icon"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Antenna -->
-  <line x1="16" y1="8" x2="16" y2="3" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="16" cy="3" r="2" fill="url(#logoGrad)"/>
-  <!-- Head -->
-  <rect x="6" y="8" width="20" height="15" rx="4" fill="url(#logoGrad)"/>
-  <!-- Face plate -->
-  <rect x="9" y="11" width="14" height="8" rx="2" fill="rgba(7,7,14,0.85)"/>
-  <!-- Eyes -->
-  <circle cx="13" cy="15" r="1.8" fill="#818cf8"/>
-  <circle cx="19" cy="15" r="1.8" fill="#818cf8"/>
-  <circle cx="13" cy="15" r="0.7" fill="#fff"/>
-  <circle cx="19" cy="15" r="0.7" fill="#fff"/>
-  <!-- Ears -->
-  <rect x="3" y="13" width="3" height="5" rx="1.5" fill="url(#logoGrad)"/>
-  <rect x="26" y="13" width="3" height="5" rx="1.5" fill="url(#logoGrad)"/>
-  <!-- Neck -->
-  <rect x="13" y="23" width="6" height="3" fill="url(#logoGrad)"/>
-  <!-- Body top -->
-  <path d="M9 26 L23 26 L21 30 L11 30 Z" fill="url(#logoGrad)"/>
-  <defs>
-    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#818cf8"/>
-      <stop offset="100%" style="stop-color:#6366f1"/>
-    </linearGradient>
-  </defs>
-</svg></span>
+            <a href="#home" class="logo" aria-label="Mohebbi.dev">
+                <span class="logo-icon"><img src="images/logo.png" alt="Mohebbi.dev logo"></span>
                 <span class="logo-text">Mohebbi<span class="dev-part">.dev</span></span>
             </a>
             <ul class="nav-menu" id="navMenu">
@@ -352,33 +326,7 @@
         <div class="footer-content">
             <div class="footer-brand">
                 <a href="#" class="logo">
-                    <span class="logo-icon"><svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-  <!-- Antenna -->
-  <line x1="16" y1="8" x2="16" y2="3" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="16" cy="3" r="2" fill="url(#logoGrad)"/>
-  <!-- Head -->
-  <rect x="6" y="8" width="20" height="15" rx="4" fill="url(#logoGrad)"/>
-  <!-- Face plate -->
-  <rect x="9" y="11" width="14" height="8" rx="2" fill="rgba(7,7,14,0.85)"/>
-  <!-- Eyes -->
-  <circle cx="13" cy="15" r="1.8" fill="#818cf8"/>
-  <circle cx="19" cy="15" r="1.8" fill="#818cf8"/>
-  <circle cx="13" cy="15" r="0.7" fill="#fff"/>
-  <circle cx="19" cy="15" r="0.7" fill="#fff"/>
-  <!-- Ears -->
-  <rect x="3" y="13" width="3" height="5" rx="1.5" fill="url(#logoGrad)"/>
-  <rect x="26" y="13" width="3" height="5" rx="1.5" fill="url(#logoGrad)"/>
-  <!-- Neck -->
-  <rect x="13" y="23" width="6" height="3" fill="url(#logoGrad)"/>
-  <!-- Body top -->
-  <path d="M9 26 L23 26 L21 30 L11 30 Z" fill="url(#logoGrad)"/>
-  <defs>
-    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#818cf8"/>
-      <stop offset="100%" style="stop-color:#6366f1"/>
-    </linearGradient>
-  </defs>
-</svg></span>
+                    <span class="logo-icon"><img src="images/logo.png" alt="Mohebbi.dev logo"></span>
                     <span class="logo-text">Mohebbi<span class="dev-part">.dev</span></span>
                 </a>
                 <p>توسعه وب‌اپلیکیشن و تجربه‌های دیجیتال مدرن با خلاقیت و دقت</p>
@@ -424,7 +372,7 @@
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
-    <script src="script.js?v=4.6" defer></script>
+    <script src="script.js?v=4.7" defer></script>
     <script type="module">
         // Lazy-load Spline only after page is interactive
         window.addEventListener('load', () => {
