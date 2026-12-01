@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://prod.spline.design">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles.css?v=6.2">
+    <link rel="stylesheet" href="styles.css?v=6.3">
     <link rel="preload" as="image" href="images/about-photo.jpg" fetchpriority="high">
 </head>
 <body>
@@ -56,10 +56,10 @@
                     <div class="stat-label">پروژه موفق</div>
                 </div>
                 <div class="stat-divider"></div>
-                <a href="https://wa.me/989194678237?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D9%85%DB%8C%E2%80%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85%20%D9%86%D8%B8%D8%B1%D9%85%20%D8%B1%D8%A7%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%AB%D8%A8%D8%AA%20%DA%A9%D9%86%D9%85" target="_blank" rel="noopener" class="stat stat-link">
-                    <div class="stat-number" data-target="4">۰</div>
+                <button type="button" class="stat stat-btn" onclick="openReviewModal()">
+                    <div class="stat-review-icon">★</div>
                     <div class="stat-label">نظرات کارفرمایان <span class="stat-action">✎ ثبت نظر</span></div>
-                </a>
+                </button>
             </div>
         </div>
         <div class="hero-visual">
@@ -254,6 +254,80 @@
         </div>
     </section>
 
+    <!-- Reviews / Testimonials Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="reviews-header">
+                <span class="section-tag">نظرات</span>
+                <h2 class="section-title">کارفرمایان چه می‌گویند</h2>
+                <p class="section-desc">تجربه همکاری کسانی که پروژه‌شان را به من سپرده‌اند</p>
+                <button type="button" class="btn btn-primary review-add-btn" onclick="openReviewModal()">✎ ثبت نظر شما</button>
+            </div>
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Default review 1 -->
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">همکاری با مریم واقعاً لذت‌بخش بود. طراحی سایت دقیقاً مطابق با سلیقه من انجام شد و در کمال صبر و حوصله تمام اصلاحات موردنظرم را اعمال کرد.</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background: linear-gradient(135deg,#a78bfa,#6366f1)">پ</div>
+                        <div>
+                            <div class="review-name">پریسا احمدی</div>
+                            <div class="review-role">سالن زیبایی پریزاد</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Default review 2 -->
+                <div class="review-card reveal">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">کیفیت کار بسیار بالا بود و سایت ما دقیقاً با حس سنتی و گرمی که می‌خواستیم طراحی شد. از سرعت عمل و ارتباط مداوم ایشان راضی هستیم.</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background: linear-gradient(135deg,#f59e0b,#b45309)">ت</div>
+                        <div>
+                            <div class="review-name">مدیریت ترنج</div>
+                            <div class="review-role">سفره‌خانه سنتی ترنج</div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Dynamic reviews inserted here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Modal -->
+    <div class="modal-overlay" id="reviewModal" onclick="if(event.target===this)closeReviewModal()">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closeReviewModal()" aria-label="بستن">×</button>
+            <h3>ثبت نظر شما</h3>
+            <p class="modal-sub">تجربه همکاری خود را با دیگران به اشتراک بگذارید</p>
+            <form id="reviewForm" onsubmit="submitReview(event)">
+                <div class="rating-picker">
+                    <span class="rating-label">امتیاز شما:</span>
+                    <div class="stars" id="ratingStars">
+                        <button type="button" data-v="1" onclick="setRating(1)">★</button>
+                        <button type="button" data-v="2" onclick="setRating(2)">★</button>
+                        <button type="button" data-v="3" onclick="setRating(3)">★</button>
+                        <button type="button" data-v="4" onclick="setRating(4)">★</button>
+                        <button type="button" data-v="5" onclick="setRating(5)">★</button>
+                    </div>
+                    <input type="hidden" name="rating" id="ratingValue" value="5">
+                </div>
+                <div class="form-row">
+                    <label>نام شما</label>
+                    <input type="text" name="name" required placeholder="مثلاً: علی رضایی" maxlength="30">
+                </div>
+                <div class="form-row">
+                    <label>شغل / برند (اختیاری)</label>
+                    <input type="text" name="role" placeholder="مثلاً: مدیر کافه رستوران" maxlength="40">
+                </div>
+                <div class="form-row">
+                    <label>نظر شما</label>
+                    <textarea name="text" required placeholder="تجربه همکاری خود را بنویسید..." rows="4" maxlength="500"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">ثبت نظر</button>
+            </form>
+        </div>
+    </div>
+
     <!-- CTA / Contact Section -->
     <section class="cta" id="contact">
         <div class="cta-card reveal">
@@ -327,7 +401,7 @@
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
-    <script src="script.js?v=6.2" defer></script>
+    <script src="script.js?v=6.3" defer></script>
     <script type="module">
         // Lazy-load Spline only after page is interactive
         window.addEventListener('load', () => {
