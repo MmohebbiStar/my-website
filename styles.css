@@ -597,9 +597,9 @@ section {
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 1.2rem;
-    grid-auto-rows: 300px;
     max-width: 900px;
     margin: 0 auto;
+    align-items: start;
 }
 
 .gallery-item {
@@ -609,27 +609,32 @@ section {
     display: block;
     text-decoration: none;
     color: inherit;
+    height: fit-content;
 }
-.gallery-item-wide { grid-column: span 2; }
-.gallery-item-tall { grid-row: span 2; }
+.gallery-item-wide { grid-column: span 1; }
+.gallery-item-tall { grid-row: span 1; }
 
 .gallery-img {
-    width: 100%; height: 100%;
+    width: 100%;
+    height: auto;
     position: relative;
     border-radius: 18px;
     overflow: hidden;
     transition: transform 0.5s ease;
     background-size: cover;
     background-position: center;
+    aspect-ratio: 720 / 538;
 }
-/* Real-photo gallery items that use background-image get smart positioning */
-.gallery-item-tall .gallery-img[style*="background-image"] {
+/* Portrait cards (like Parizad) */
+.gallery-img[style*="gallery-parizad"] {
+    aspect-ratio: 800 / 1353;
     background-position: center top;
 }
+/* Landscape cards */
 .gallery-item-hero .gallery-img {
     background-size: cover;
     background-position: center;
-}
+    aspect-ratio: 720 / 538;
 }
 
 .gallery-overlay {
@@ -674,6 +679,29 @@ section {
 .gallery-item:hover .gallery-category,
 .gallery-item:hover .gallery-overlay h4,
 .gallery-item:hover .gallery-overlay p { transform: translateY(0); }
+
+/* Minimal overlay - only the category pill visible always, at top-right */
+.gallery-overlay-minimal {
+    inset: 0;
+    background: none;
+    justify-content: flex-start;
+    align-items: flex-end;
+    padding: 0.8rem;
+    opacity: 1;
+    pointer-events: none;
+}
+.gallery-overlay-minimal .gallery-category {
+    margin-bottom: 0;
+    transform: none;
+    background: rgba(10, 10, 20, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Ensure portrait images show top portion (face) */
+.gallery-item:not(.gallery-item-hero):not(.gallery-item-wide) .gallery-img {
+    background-position: center top !important;
+}
 
 /* ===== About ===== */
 .about-wrapper {
@@ -975,11 +1003,13 @@ section {
 
     .gallery-grid {
         grid-template-columns: 1fr 1fr;
-        grid-auto-rows: 260px;
+        gap: 1rem;
     }
     .gallery-item-wide { grid-column: span 1; }
-    .gallery-item-tall .gallery-img { min-height: auto; height: 100%; }
-    .gallery-item-hero .gallery-img { min-height: auto; height: 100%; }
+    .gallery-item-tall .gallery-img,
+    .gallery-item-hero .gallery-img {
+        height: auto;
+    }
 
     .features-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1050,18 +1080,18 @@ section {
 
     .gallery-grid {
         grid-template-columns: 1fr;
-        grid-auto-rows: auto;
+        gap: 1rem;
+        max-width: 420px;
     }
     .gallery-item-wide { grid-column: span 1; }
     .gallery-item-tall { grid-row: span 1; }
-    .gallery-img {
-        height: 220px;
-    }
-    .gallery-item-tall .gallery-img {
-        height: 380px;
-    }
+    .gallery-img,
+    .gallery-item-tall .gallery-img,
     .gallery-item-hero .gallery-img {
-        height: 200px;
+        height: auto;
+    }
+    .gallery-img[style*="gallery-parizad"] {
+        aspect-ratio: 800 / 1353;
     }
 
     .hero-stats { flex-wrap: wrap; gap: 1rem; }
