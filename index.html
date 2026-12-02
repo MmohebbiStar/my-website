@@ -70,21 +70,17 @@
             </p>
             <div class="hero-stats reveal">
                 <div class="stat">
-                    <div class="stat-top">
-                        <div class="stat-number" data-target="4">۰</div>
-                    </div>
-                    <div class="stat-label">پروژه موفق</div>
+                    <span class="stat-value">۴</span>
+                    <span class="stat-text">پروژه موفق</span>
                 </div>
                 <div class="stat-divider"></div>
-                <button type="button" class="stat stat-btn" onclick="openReviewModal()">
-                    <div class="stat-top">
-                        <div class="stat-review-icon">★</div>
-                    </div>
-                    <div class="stat-label">
+                <div class="stat stat-clickable" onclick="openReviewModal()" role="button" tabindex="0">
+                    <span class="stat-value stat-star">★</span>
+                    <span class="stat-text">
                         نظرات کارفرمایان
-                        <span class="stat-action">✎ ثبت نظر</span>
-                    </div>
-                </button>
+                        <em class="stat-sub">✎ ثبت نظر</em>
+                    </span>
+                </div>
             </div>
         </div>
         <div class="hero-visual">
@@ -421,7 +417,7 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v9</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v10</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
