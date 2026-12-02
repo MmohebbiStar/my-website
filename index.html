@@ -291,8 +291,8 @@
                     <div class="review-author">
                         <div class="review-avatar" style="background: linear-gradient(135deg,#a78bfa,#6366f1)">پ</div>
                         <div>
-                            <div class="review-name">پریسا احمدی</div>
-                            <div class="review-role">سالن زیبایی پریزاد</div>
+                            <div class="review-name">پروین بیات</div>
+                            <div class="review-role">مدیر سالن زیبایی پریزاد</div>
                         </div>
                     </div>
                 </div>
@@ -416,20 +416,155 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v12</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v13</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
     <script>
-        // Inject script.js with same cache-busted nonce (sync, before DOMContentLoaded)
+        // Cache-bust script.js
         (function(){
             var s = document.createElement('script');
             s.src = 'script.js?' + window.__assetVer;
-            s.async = false;
             document.body.appendChild(s);
         })();
+    </script>
+    <script>
+    /* ===== Reviews (inline - guaranteed to load) ===== */
+    (function(){
+        function init(){
+            var modal = document.getElementById('reviewModal');
+            if (!modal) return;
+            var form = document.getElementById('reviewForm');
+            var stars = document.querySelectorAll('#ratingStars button');
+            var ratingInput = document.getElementById('ratingValue');
+            var grid = document.getElementById('reviewsGrid');
+            if (!form || !grid) return;
+            var currentRating = 5;
+
+            function highlightStars(v) {
+                stars.forEach(function(s){
+                    var sv = parseInt(s.getAttribute('data-v'));
+                    if (sv <= v) s.classList.add('hovered'); else s.classList.remove('hovered');
+                });
+            }
+            function setActiveStars(v) {
+                stars.forEach(function(s){
+                    var sv = parseInt(s.getAttribute('data-v'));
+                    if (sv <= v) s.classList.add('active'); else s.classList.remove('active');
+                });
+            }
+            window.setRating = function(v){
+                currentRating = v;
+                ratingInput.value = v;
+                setActiveStars(v);
+            };
+            for (var i = 0; i < stars.length; i++) {
+                (function(s){
+                    s.addEventListener('click', function(){ window.setRating(parseInt(s.getAttribute('data-v'))); });
+                    s.addEventListener('mouseenter', function(){ highlightStars(parseInt(s.getAttribute('data-v'))); });
+                    s.addEventListener('mouseleave', function(){ setActiveStars(currentRating); });
+                })(stars[i]);
+            }
+
+            window.openReviewModal = function(){
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                setTimeout(function(){ var n = form.querySelector('input[name="name"]'); if (n) n.focus(); }, 300);
+            };
+            window.closeReviewModal = function(){
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+                form.reset();
+                currentRating = 5;
+                setActiveStars(5);
+            };
+            document.addEventListener('click', function(e){
+                if (e.target === modal) window.closeReviewModal();
+            });
+            document.addEventListener('keydown', function(e){
+                if (e.key === 'Escape' && modal.classList.contains('active')) window.closeReviewModal();
+            });
+
+            var palette = [
+                ['#a78bfa','#6366f1'], ['#f472b6','#ec4899'], ['#fbbf24','#f59e0b'],
+                ['#34d399','#10b981'], ['#60a5fa','#3b82f6'], ['#f87171','#ef4444'],
+                ['#fb923c','#f97316'], ['#38bdf8','#0ea5e9']
+            ];
+            function pickColor(name){
+                var h = 0;
+                for (var i = 0; i < name.length; i++) h = (h*31 + name.charCodeAt(i)) & 0xff;
+                return palette[h % palette.length];
+            }
+            function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+            function renderReview(r, prepend){
+                var el = document.createElement('div');
+                el.className = 'review-card reveal';
+                var c = pickColor(r.name);
+                var starsStr = ''; for (var j=0;j<r.rating;j++) starsStr += '★';
+                var initial = r.name.charAt(0);
+                el.innerHTML = '<div class="review-stars">'+starsStr+'</div>'
+                    + '<p class="review-text">'+esc(r.text)+'</p>'
+                    + '<div class="review-author">'
+                    + '<div class="review-avatar" style="background: linear-gradient(135deg,'+c[0]+','+c[1]+')">'+esc(initial)+'</div>'
+                    + '<div>'
+                    + '<div class="review-name">'+esc(r.name)+'</div>'
+                    + '<div class="review-role">'+esc(r.role || 'کارفرما')+'</div>'
+                    + '</div></div>';
+                if (prepend) grid.insertBefore(el, grid.firstChild);
+                else grid.appendChild(el);
+            }
+
+            // Load from localStorage
+            try {
+                var stored = JSON.parse(localStorage.getItem('mohebbiReviews') || '[]');
+                for (var k = 0; k < stored.length; k++) renderReview(stored[k], true);
+            } catch(e){}
+
+            function toast(msg, color){
+                var t = document.createElement('div');
+                t.textContent = msg;
+                t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:'+(color||'linear-gradient(135deg,#22c55e,#16a34a)')+';color:#fff;padding:0.8rem 1.4rem;border-radius:12px;font-size:0.9rem;z-index:10001;box-shadow:0 10px 30px rgba(0,0,0,0.3);opacity:0;transition:opacity 0.3s ease, transform 0.3s ease;font-family:Vazirmatn,sans-serif;direction:rtl;';
+                document.body.appendChild(t);
+                requestAnimationFrame(function(){ t.style.opacity='1'; });
+                setTimeout(function(){ t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(10px)'; setTimeout(function(){ t.remove(); }, 300); }, 3000);
+            }
+
+            form.addEventListener('submit', function(e){
+                e.preventDefault();
+                var name = form.querySelector('input[name="name"]').value.trim();
+                var role = form.querySelector('input[name="role"]').value.trim();
+                var text = form.querySelector('textarea[name="text"]').value.trim();
+                var rating = parseInt(ratingInput.value) || 5;
+                if (!name || !text) { toast('⚠️ لطفاً نام و نظر را وارد کنید', 'linear-gradient(135deg,#f59e0b,#d97706)'); return; }
+
+                var review = { name: name, role: role, text: text, rating: rating, date: Date.now() };
+                try {
+                    var s = JSON.parse(localStorage.getItem('mohebbiReviews') || '[]');
+                    s.unshift(review);
+                    localStorage.setItem('mohebbiReviews', JSON.stringify(s));
+                } catch(err){}
+
+                renderReview(review, true);
+                window.closeReviewModal();
+                toast('✓ نظر شما ثبت شد و در بالای لیست نمایش داده شد');
+
+                // Also send to Maryam via WhatsApp so she can permanently add it
+                var waMsg = 'نظر جدید از سایت Mohebbi.dev:\n\n👤 نام: ' + name + '\n💼 سمت: ' + (role || 'کارفرما') + '\n⭐ امتیاز: ' + rating + ' ستاره\n\n📝 نظر:\n' + text;
+                setTimeout(function(){
+                    if (confirm('می‌خواهید این نظر همزمان از طریق واتساپ برای من ارسال شود تا پس از تأیید در سایت قرار گیرد؟')) {
+                        window.open('https://wa.me/989194678237?text=' + encodeURIComponent(waMsg), '_blank');
+                    }
+                }, 600);
+            });
+
+            setActiveStars(5);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+        else init();
+    })();
     </script>
     <script type="module">
         // Lazy-load Spline only after page is interactive
