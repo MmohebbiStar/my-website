@@ -14,7 +14,22 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://prod.spline.design">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles.css?v=8.0">
+    <link rel="stylesheet" href="styles.css" id="mainCss">
+    <script>
+        // Aggressive cache-bust: stamp every asset with a fresh nonce each load
+        (function(){
+            var n = 'v=' + Math.floor(Date.now()/1000) + Math.floor(Math.random()*999);
+            var l = document.getElementById('mainCss');
+            if (l) l.href = 'styles.css?' + n;
+            document.addEventListener('DOMContentLoaded', function(){
+                document.querySelectorAll('img[src*="logo.png"]').forEach(function(img){
+                    var s = img.src.split('?')[0];
+                    img.src = s + '?' + n;
+                });
+            });
+            window.__assetVer = n;
+        })();
+    </script>
     <link rel="preload" as="image" href="images/about-photo.jpg" fetchpriority="high">
 </head>
 <body>
@@ -406,12 +421,21 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v9</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
-    <script src="script.js?v=8.0" defer></script>
+    <script>
+        // Inject script.js with same cache-busted nonce (sync, before DOMContentLoaded)
+        (function(){
+            var s = document.createElement('script');
+            s.src = 'script.js?' + window.__assetVer;
+            s.async = false;
+            document.body.appendChild(s);
+        })();
+    </script>
     <script type="module">
         // Lazy-load Spline only after page is interactive
         window.addEventListener('load', () => {
