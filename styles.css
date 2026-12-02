@@ -350,13 +350,16 @@ button { font-family: inherit; border: none; background: none; color: inherit; c
 /* Hero stats - CSS grid with EXPLICIT rows guarantees alignment */
 .hero-stats {
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto auto auto;
     align-items: start;
+    justify-content: center;
     gap: 1.5rem;
     opacity: 0;
     transform: translateY(30px);
     animation: fadeUp 0.7s ease forwards 1.2s;
     direction: rtl;
+    width: fit-content;
+    margin: 0 auto;
 }
 .stat {
     display: grid;
