@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://unpkg.com">
     <link rel="dns-prefetch" href="https://prod.spline.design">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles.css?v=7.0">
+    <link rel="stylesheet" href="styles.css?v=8.0">
     <link rel="preload" as="image" href="images/about-photo.jpg" fetchpriority="high">
 </head>
 <body>
@@ -55,13 +55,20 @@
             </p>
             <div class="hero-stats reveal">
                 <div class="stat">
-                    <div class="stat-number" data-target="4">۰</div>
+                    <div class="stat-top">
+                        <div class="stat-number" data-target="4">۰</div>
+                    </div>
                     <div class="stat-label">پروژه موفق</div>
                 </div>
                 <div class="stat-divider"></div>
                 <button type="button" class="stat stat-btn" onclick="openReviewModal()">
-                    <div class="stat-review-icon">★</div>
-                    <div class="stat-label">نظرات کارفرمایان <span class="stat-action">✎ ثبت نظر</span></div>
+                    <div class="stat-top">
+                        <div class="stat-review-icon">★</div>
+                    </div>
+                    <div class="stat-label">
+                        نظرات کارفرمایان
+                        <span class="stat-action">✎ ثبت نظر</span>
+                    </div>
                 </button>
             </div>
         </div>
@@ -404,7 +411,7 @@
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
-    <script src="script.js?v=7.0" defer></script>
+    <script src="script.js?v=8.0" defer></script>
     <script type="module">
         // Lazy-load Spline only after page is interactive
         window.addEventListener('load', () => {
