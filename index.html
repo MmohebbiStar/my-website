@@ -10,8 +10,9 @@
     <meta http-equiv="x-dns-prefetch-control" content="on">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://prod.spline.design" crossorigin>
     <link rel="dns-prefetch" href="https://prod.spline.design">
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="styles.css" id="mainCss">
@@ -404,7 +405,7 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v16</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v17</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
@@ -555,17 +556,27 @@
     })();
     </script>
     <script type="module">
-        // Lazy-load Spline only after page is interactive
-        window.addEventListener('load', () => {
+        // Load Spline right after first paint - don't wait for full page load
+        (function loadSpline(){
             const viewer = document.querySelector('spline-viewer');
-            if (!viewer || viewer.dataset.loaded) return;
-            viewer.dataset.loaded = '1';
-            const s = document.createElement('link');
-            s.rel = 'modulepreload';
-            s.href = 'https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js';
-            document.head.appendChild(s);
-            import('https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js').catch(()=>{});
-        });
+            if (!viewer) return;
+            function start(){
+                if (viewer.dataset.loaded) return;
+                viewer.dataset.loaded = '1';
+                viewer.style.opacity = '0';
+                viewer.style.transition = 'opacity 0.8s ease';
+                import('https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js')
+                    .then(() => {
+                        // After custom element defined, wait for the scene to load then fade in
+                        viewer.addEventListener('load', () => { viewer.style.opacity = '1'; }, { once: true });
+                        // Failsafe: fade in after 5s even if 'load' never fires
+                        setTimeout(() => { viewer.style.opacity = '1'; }, 5000);
+                    })
+                    .catch(()=>{});
+            }
+            if (document.readyState === 'complete') start();
+            else window.addEventListener('load', start);
+        })();
     </script>
 </body>
 </html>
