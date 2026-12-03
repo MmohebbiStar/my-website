@@ -405,7 +405,7 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v17</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v18</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
@@ -556,7 +556,7 @@
     })();
     </script>
     <script type="module">
-        // Load Spline right after first paint - don't wait for full page load
+        // Load Spline immediately after DOM is ready - parallel with images, not after
         (function loadSpline(){
             const viewer = document.querySelector('spline-viewer');
             if (!viewer) return;
@@ -565,17 +565,21 @@
                 viewer.dataset.loaded = '1';
                 viewer.style.opacity = '0';
                 viewer.style.transition = 'opacity 0.8s ease';
+                // Failsafe: show viewer after 6s even if scene hasn't fired 'load'
+                var revealed = false;
+                function reveal(){ if(revealed)return; revealed=true; viewer.style.opacity='1'; }
+                viewer.addEventListener('load', reveal, { once: true });
+                setTimeout(reveal, 6000);
                 import('https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js')
                     .then(() => {
-                        // After custom element defined, wait for the scene to load then fade in
-                        viewer.addEventListener('load', () => { viewer.style.opacity = '1'; }, { once: true });
-                        // Failsafe: fade in after 5s even if 'load' never fires
-                        setTimeout(() => { viewer.style.opacity = '1'; }, 5000);
+                        // After custom element upgrades, check if already loaded
+                        setTimeout(function(){ if(!revealed && viewer.shadowRoot) reveal(); }, 2500);
                     })
-                    .catch(()=>{});
+                    .catch(reveal);
             }
-            if (document.readyState === 'complete') start();
-            else window.addEventListener('load', start);
+            // Start as soon as DOM is parsed (don't wait for images/fonts)
+            if (document.readyState !== 'loading') setTimeout(start, 50);
+            else document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 50); });
         })();
     </script>
 </body>
