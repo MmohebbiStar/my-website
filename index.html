@@ -14,6 +14,9 @@
     <link rel="dns-prefetch" href="https://unpkg.com">
     <link rel="preconnect" href="https://prod.spline.design" crossorigin>
     <link rel="dns-prefetch" href="https://prod.spline.design">
+    <!-- HIGH PRIORITY: preload Spline robot files NOW so they start downloading with HTML -->
+    <link rel="preload" as="script" href="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js" crossorigin>
+    <link rel="preload" as="fetch" href="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="styles.css" id="mainCss">
     <script>
@@ -88,6 +91,41 @@
 
             <!-- Spline 3D Scene -->
             <div class="spline-wrapper">
+                <!-- Instant SVG poster shown immediately while 3D robot loads -->
+                <svg class="spline-poster" viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="g1" cx="50%" cy="48%" r="52%">
+                            <stop offset="0%" stop-color="#818cf8" stop-opacity="0.55"/>
+                            <stop offset="55%" stop-color="#6366f1" stop-opacity="0.12"/>
+                            <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#eef2ff"/>
+                            <stop offset="100%" stop-color="#818cf8"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="280" cy="260" r="190" fill="url(#g1)"/>
+                    <!-- Head -->
+                    <rect x="170" y="150" width="220" height="180" rx="50" fill="url(#g2)" opacity="0.95"/>
+                    <!-- Visor -->
+                    <rect x="195" y="200" width="170" height="70" rx="18" fill="#0f172a"/>
+                    <circle cx="242" cy="235" r="9" fill="#818cf8"/>
+                    <circle cx="318" cy="235" r="9" fill="#818cf8"/>
+                    <circle cx="242" cy="235" r="4" fill="#c7d2fe"/>
+                    <circle cx="318" cy="235" r="4" fill="#c7d2fe"/>
+                    <!-- Antenna -->
+                    <line x1="280" y1="150" x2="280" y2="108" stroke="#c7d2fe" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="280" cy="100" r="10" fill="#a78bfa"/>
+                    <circle cx="280" cy="100" r="5" fill="#c4b5fd"/>
+                    <!-- Body -->
+                    <rect x="195" y="328" width="170" height="120" rx="34" fill="url(#g2)" opacity="0.75"/>
+                    <!-- Chest light -->
+                    <circle cx="280" cy="388" r="16" fill="#6366f1"/>
+                    <circle cx="280" cy="388" r="28" fill="#6366f1" opacity="0.25"/>
+                    <!-- Small arms hint -->
+                    <rect x="155" y="340" width="40" height="80" rx="20" fill="url(#g2)" opacity="0.6"/>
+                    <rect x="365" y="340" width="40" height="80" rx="20" fill="url(#g2)" opacity="0.6"/>
+                </svg>
                 <spline-viewer
                     url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
                     loading-anim-type="spinner-small-dark"
@@ -405,7 +443,7 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v18</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v19</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
@@ -556,30 +594,34 @@
     })();
     </script>
     <script type="module">
-        // Load Spline immediately after DOM is ready - parallel with images, not after
+        // Show poster instantly; swap in 3D robot when ready
         (function loadSpline(){
             const viewer = document.querySelector('spline-viewer');
-            if (!viewer) return;
+            const wrapper = viewer ? viewer.closest('.spline-wrapper') : null;
+            if (!viewer || !wrapper) return;
+            var revealed = false;
+            function reveal(){
+                if (revealed) return;
+                revealed = true;
+                wrapper.classList.add('robot-ready');
+            }
+            // When spline scene fires 'load' = robot is fully rendered
+            viewer.addEventListener('load', reveal, { once: true });
+            // Failsafes - reveal robot even if 'load' event never fires
+            setTimeout(reveal, 4500);
+            // Start download asap
             function start(){
                 if (viewer.dataset.loaded) return;
                 viewer.dataset.loaded = '1';
-                viewer.style.opacity = '0';
-                viewer.style.transition = 'opacity 0.8s ease';
-                // Failsafe: show viewer after 6s even if scene hasn't fired 'load'
-                var revealed = false;
-                function reveal(){ if(revealed)return; revealed=true; viewer.style.opacity='1'; }
-                viewer.addEventListener('load', reveal, { once: true });
-                setTimeout(reveal, 6000);
                 import('https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js')
-                    .then(() => {
-                        // After custom element upgrades, check if already loaded
-                        setTimeout(function(){ if(!revealed && viewer.shadowRoot) reveal(); }, 2500);
+                    .then(function(){
+                        // Check again after upgrade
+                        setTimeout(function(){ if(!revealed && viewer.shadowRoot) reveal(); }, 2000);
                     })
                     .catch(reveal);
             }
-            // Start as soon as DOM is parsed (don't wait for images/fonts)
-            if (document.readyState !== 'loading') setTimeout(start, 50);
-            else document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 50); });
+            if (document.readyState !== 'loading') setTimeout(start, 0);
+            else document.addEventListener('DOMContentLoaded', function(){ setTimeout(start, 0); });
         })();
     </script>
 </body>

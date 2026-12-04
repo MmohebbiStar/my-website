@@ -455,23 +455,32 @@ button { font-family: inherit; border: none; background: none; color: inherit; c
     background: radial-gradient(ellipse at 50% 45%, rgba(99,102,241,0.25) 0%, rgba(139,92,246,0.12) 35%, rgba(15,15,35,0) 70%);
 }
 /* Animated loading pulse before robot appears */
-.spline-wrapper::before {
-    content: '';
+/* Instant-loading SVG poster */
+.spline-poster {
     position: absolute;
-    top: 50%; left: 50%;
-    width: 180px; height: 180px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(99,102,241,0.3) 0%, transparent 70%);
-    transform: translate(-50%, -50%);
-    animation: robotPulse 2s ease-in-out infinite;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: block;
+    opacity: 1;
+    transition: opacity 0.7s ease;
     pointer-events: none;
-    z-index: 0;
+    /* Match silver/metallic filter so poster blends with eventual robot */
+    filter: grayscale(0.4) brightness(1.15) contrast(1.1) hue-rotate(200deg) saturate(0.3);
 }
-@keyframes robotPulse {
-    0%,100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
-    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.15); }
+.spline-wrapper.robot-ready .spline-poster {
+    opacity: 0;
 }
-spline-viewer { position: relative; z-index: 1; }
+spline-viewer {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+.spline-wrapper.robot-ready spline-viewer {
+    opacity: 1;
+}
 
 .spline-wrapper spline-viewer {
     width: 100%;
