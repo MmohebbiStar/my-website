@@ -89,12 +89,10 @@
             </div>
         </div>
         <div class="hero-visual">
-            <!-- Spline 3D Robot - SVG poster shows instantly, 3D fades in over it -->
+            <!-- Spline 3D Robot - direct load, no placeholder -->
             <div class="spline-wrapper">
-                <!-- Instant poster while 3D loads -->
-                <img class="spline-poster" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 560'><defs><radialGradient id='g' cx='50%25' cy='48%25' r='52%25'><stop offset='0%25' stop-color='%23818cf8' stop-opacity='0.45'/><stop offset='55%25' stop-color='%236366f1' stop-opacity='0.1'/><stop offset='100%25' stop-color='%23000' stop-opacity='0'/></radialGradient><linearGradient id='b' x1='0' y1='0' x2='0' y2='1'><stop offset='0%25' stop-color='%23eef2ff'/><stop offset='100%25' stop-color='%23818cf8'/></linearGradient></defs><circle cx='280' cy='260' r='200' fill='url(%23g)'/><rect x='165' y='140' width='230' height='190' rx='52' fill='url(%23b)' opacity='0.95'/><rect x='190' y='190' width='180' height='75' rx='20' fill='%230f172a'/><circle cx='238' cy='228' r='10' fill='%23818cf8'/><circle cx='322' cy='228' r='10' fill='%23818cf8'/><circle cx='238' cy='228' r='4' fill='%23c7d2fe'/><circle cx='322' cy='228' r='4' fill='%23c7d2fe'/><line x1='280' y1='140' x2='280' y2='98' stroke='%23c7d2fe' stroke-width='4' stroke-linecap='round'/><circle cx='280' cy='90' r='11' fill='%23a78bfa'/><rect x='190' y='320' width='180' height='130' rx='36' fill='url(%23b)' opacity='0.8'/><circle cx='280' cy='380' r='18' fill='%236366f1'/><circle cx='280' cy='380' r='30' fill='%236366f1' opacity='0.25'/></svg>" alt="ربات" decoding="async">
                 <spline-viewer
-                    loading-anim-type=""
+                    loading-anim-type="spinner-small-dark"
                     url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
                     class="spline-canvas"
                 ></spline-viewer>
@@ -410,7 +408,7 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v25</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v26</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
@@ -561,30 +559,7 @@
     })();
     </script>
 
-    <!-- Reveal Spline robot as soon as it's loaded (Chrome-optimized, failsafe at 3s) -->
-    <script>
-    (function(){
-        var viewer = document.querySelector('spline-viewer');
-        var wrapper = viewer && viewer.closest('.spline-wrapper');
-        if (!viewer || !wrapper) return;
-        var done = false;
-        function reveal(){ if(done)return; done=true; wrapper.classList.add('robot-ready'); }
-        viewer.addEventListener('load', reveal);
-        // Poll for canvas appearing (works reliably in all browsers)
-        var checks = 0;
-        var iv = setInterval(function(){
-            checks++;
-            if (viewer.shadowRoot && viewer.shadowRoot.querySelector('canvas')) {
-                // Canvas exists - wait 400ms for first frame render then reveal
-                setTimeout(reveal, 400);
-                clearInterval(iv);
-            }
-            if (checks > 60) clearInterval(iv); // give up after 6s
-        }, 100);
-        // Aggressive failsafe: if nothing works, show robot at 2.5s
-        setTimeout(reveal, 2500);
-    })();
-    </script>
+
 
 </body>
 </html>
