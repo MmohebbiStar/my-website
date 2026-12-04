@@ -10,9 +10,12 @@
     <meta http-equiv="x-dns-prefetch-control" content="on">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Spline robot: self-hosted on GitHub Pages (no external dependency) -->
+    <!-- Spline robot: viewer from CDN (fast), scene self-hosted on GitHub Pages -->
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://prod.spline.design" crossorigin>
     <link rel="preload" as="fetch" href="js/robot-scene.splinecode" type="application/octet-stream" crossorigin fetchpriority="high">
-    <script type="module" fetchpriority="high" src="js/spline-viewer.js"></script>
+    <link rel="modulepreload" href="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js" fetchpriority="high">
+    <script type="module" fetchpriority="high" src="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="styles.css" id="mainCss">
@@ -308,7 +311,7 @@
             <button class="modal-close" onclick="closeReviewModal()" aria-label="بستن">×</button>
             <h3>ثبت نظر شما</h3>
             <p class="modal-sub">تجربه همکاری خود را با دیگران به اشتراک بگذارید</p>
-            <form id="reviewForm" onsubmit="submitReview(event)">
+            <form id="reviewForm">
                 <div class="rating-picker">
                     <span class="rating-label">امتیاز شما:</span>
                     <div class="stars" id="ratingStars">
@@ -405,7 +408,7 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v22</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v23</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
