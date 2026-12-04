@@ -92,7 +92,7 @@
             <!-- Spline 3D Robot - direct load, no placeholder -->
             <div class="spline-wrapper">
                 <spline-viewer
-                    loading-anim-type="spinner-small-dark"
+                    loading-anim-type=""
                     url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
                     class="spline-canvas"
                 ></spline-viewer>
@@ -408,7 +408,7 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v26</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v27</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
@@ -559,7 +559,27 @@
     })();
     </script>
 
-
+    <!-- Reveal robot only when 3D canvas has rendered (show nothing before that) -->
+    <script>
+    (function(){
+        var viewer = document.querySelector('spline-viewer');
+        var wrapper = viewer && viewer.closest('.spline-wrapper');
+        if (!viewer || !wrapper) return;
+        var done = false;
+        function reveal(){ if(done)return; done=true; wrapper.classList.add('robot-ready'); }
+        viewer.addEventListener('load', reveal);
+        var checks = 0;
+        var iv = setInterval(function(){
+            checks++;
+            if (viewer.shadowRoot && viewer.shadowRoot.querySelector('canvas')) {
+                setTimeout(reveal, 300);
+                clearInterval(iv);
+            }
+            if (checks > 80) clearInterval(iv);
+        }, 100);
+        setTimeout(reveal, 6000);
+    })();
+    </script>
 
 </body>
 </html>
