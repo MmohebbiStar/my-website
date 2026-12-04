@@ -14,15 +14,16 @@
     // ===== Cursor (desktop only) =====
     if (!isMobile) {
         document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
-        document.querySelectorAll('a, button, .feature-card, .gallery-item').forEach(el => {
-            el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
-            el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+        var interactiveEls = document.querySelectorAll('a, button, .feature-card, .gallery-item, .stat-clickable, .review-add-btn, .social-link');
+        interactiveEls.forEach(el => {
+            el.addEventListener('mouseenter', () => cursorRing && cursorRing.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursorRing && cursorRing.classList.remove('hover'));
         });
     } else {
-        cursorDot.style.display = 'none';
-        cursorRing.style.display = 'none';
+        if (cursorDot) cursorDot.style.display = 'none';
+        if (cursorRing) cursorRing.style.display = 'none';
         document.body.style.cursor = 'auto';
-        document.querySelectorAll('a, button').forEach(el => el.style.cursor = 'pointer');
+        document.querySelectorAll('a, button, .stat-clickable').forEach(el => el.style.cursor = 'pointer');
     }
 
     // ===== Mobile Menu =====

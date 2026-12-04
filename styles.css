@@ -589,6 +589,8 @@ html { scroll-behavior: smooth; }
     transition: opacity 0.7s ease, transform 0.7s ease;
 }
 .reveal.visible { opacity: 1; transform: translateY(0); }
+/* Force visible for review cards (never hide them due to observer timing) */
+.review-card.reveal, .reviews-header .reveal { opacity: 1 !important; transform: none !important; }
 
 /* ===== Features ===== */
 .features-grid {
