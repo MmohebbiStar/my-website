@@ -10,11 +10,13 @@
     <meta http-equiv="x-dns-prefetch-control" content="on">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Spline robot: CDN with high priority (matches working v21) -->
+    <!-- Spline robot: maximum priority for both browsers -->
     <link rel="preconnect" href="https://unpkg.com" crossorigin>
     <link rel="preconnect" href="https://prod.spline.design" crossorigin>
+    <link rel="dns-prefetch" href="https://unpkg.com">
+    <link rel="dns-prefetch" href="https://prod.spline.design">
+    <link rel="modulepreload" href="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js" as="script" crossorigin fetchpriority="high">
     <link rel="preload" as="fetch" href="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" type="application/octet-stream" crossorigin fetchpriority="high">
-    <link rel="modulepreload" href="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js" fetchpriority="high">
     <script type="module" fetchpriority="high" src="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -408,7 +410,7 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v24</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v25</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
@@ -559,7 +561,7 @@
     })();
     </script>
 
-    <!-- Reveal Spline robot as soon as it's loaded (failsafe after 8s) -->
+    <!-- Reveal Spline robot as soon as it's loaded (Chrome-optimized, failsafe at 3s) -->
     <script>
     (function(){
         var viewer = document.querySelector('spline-viewer');
@@ -568,13 +570,19 @@
         var done = false;
         function reveal(){ if(done)return; done=true; wrapper.classList.add('robot-ready'); }
         viewer.addEventListener('load', reveal);
-        // When the canvas actually appears in shadow DOM
-        var mo = new MutationObserver(function(){
-            if (viewer.shadowRoot && viewer.shadowRoot.querySelector('canvas')) { reveal(); mo.disconnect(); }
-        });
-        mo.observe(document.documentElement, {childList:true, subtree:true});
-        // Failsafe: always show after 8 seconds max
-        setTimeout(reveal, 8000);
+        // Poll for canvas appearing (works reliably in all browsers)
+        var checks = 0;
+        var iv = setInterval(function(){
+            checks++;
+            if (viewer.shadowRoot && viewer.shadowRoot.querySelector('canvas')) {
+                // Canvas exists - wait 400ms for first frame render then reveal
+                setTimeout(reveal, 400);
+                clearInterval(iv);
+            }
+            if (checks > 60) clearInterval(iv); // give up after 6s
+        }, 100);
+        // Aggressive failsafe: if nothing works, show robot at 2.5s
+        setTimeout(reveal, 2500);
     })();
     </script>
 
