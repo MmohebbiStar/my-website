@@ -20,22 +20,7 @@
     <script type="module" fetchpriority="high" src="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles.css" id="mainCss">
-    <script>
-        // Aggressive cache-bust: stamp every asset with a fresh nonce each load
-        (function(){
-            var n = 'v=' + Math.floor(Date.now()/1000) + Math.floor(Math.random()*999);
-            var l = document.getElementById('mainCss');
-            if (l) l.href = 'styles.css?' + n;
-            document.addEventListener('DOMContentLoaded', function(){
-                document.querySelectorAll('img[src*="logo.png"]').forEach(function(img){
-                    var s = img.src.split('?')[0];
-                    img.src = s + '?' + n;
-                });
-            });
-            window.__assetVer = n;
-        })();
-    </script>
+    <link rel="stylesheet" href="styles.css?v=1796347693">
     <link rel="preload" as="image" href="images/about-photo.jpg" fetchpriority="high">
 </head>
 <body>
@@ -48,7 +33,7 @@
     <header class="header" id="header">
         <nav class="nav-container">
             <a href="#home" class="logo" aria-label="Mohebbi.dev">
-                <span class="logo-icon"><img src="images/logo.png?v=6" alt="Mohebbi.dev logo"></span>
+                <span class="logo-icon"><img src="images/logo.png?v=1796347693" alt="Mohebbi.dev logo"></span>
                 <span class="logo-text">Mohebbi<span class="dev-part">.dev</span></span>
             </a>
             <ul class="nav-menu" id="navMenu">
@@ -94,7 +79,7 @@
                 <spline-viewer
                     loading-anim-type=""
                     url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-                    class="spline-canvas"
+                    
                 ></spline-viewer>
             </div>
 
@@ -367,7 +352,7 @@
         <div class="footer-content">
             <div class="footer-brand">
                 <a href="#" class="logo">
-                    <span class="logo-icon"><img src="images/logo.png?v=6" alt="Mohebbi.dev logo"></span>
+                    <span class="logo-icon"><img src="images/logo.png?v=1796347693" alt="Mohebbi.dev logo"></span>
                     <span class="logo-text">Mohebbi<span class="dev-part">.dev</span></span>
                 </a>
                 <p>توسعه وب‌اپلیکیشن و تجربه‌های دیجیتال مدرن با خلاقیت و دقت</p>
@@ -408,20 +393,13 @@
             <p>© ۱۴۰۵ Mohebbi.dev - تمامی حقوق محفوظ است</p>
         </div>
     </footer>
-    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">v27</div>
+    <div style="position:fixed;bottom:4px;left:4px;z-index:9999;font-size:9px;color:rgba(255,255,255,0.35);font-family:monospace;direction:ltr;pointer-events:none;" id="verTag">build-1796347693</div>
 
     <!-- Custom Cursor -->
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
-    <script>
-        // Cache-bust script.js
-        (function(){
-            var s = document.createElement('script');
-            s.src = 'script.js?' + window.__assetVer;
-            document.body.appendChild(s);
-        })();
-    </script>
+    <script src="script.js?v=1796347693"></script>
     <script>
     /* ===== Reviews (inline - guaranteed to load) ===== */
     (function(){
@@ -556,28 +534,6 @@
         }
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
         else init();
-    })();
-    </script>
-
-    <!-- Reveal robot only when 3D canvas has rendered (show nothing before that) -->
-    <script>
-    (function(){
-        var viewer = document.querySelector('spline-viewer');
-        var wrapper = viewer && viewer.closest('.spline-wrapper');
-        if (!viewer || !wrapper) return;
-        var done = false;
-        function reveal(){ if(done)return; done=true; wrapper.classList.add('robot-ready'); }
-        viewer.addEventListener('load', reveal);
-        var checks = 0;
-        var iv = setInterval(function(){
-            checks++;
-            if (viewer.shadowRoot && viewer.shadowRoot.querySelector('canvas')) {
-                setTimeout(reveal, 300);
-                clearInterval(iv);
-            }
-            if (checks > 80) clearInterval(iv);
-        }, 100);
-        setTimeout(reveal, 6000);
     })();
     </script>
 
