@@ -10,17 +10,13 @@
     <meta http-equiv="x-dns-prefetch-control" content="on">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Spline robot: maximum priority for both browsers -->
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <link rel="preconnect" href="https://prod.spline.design" crossorigin>
-    <link rel="dns-prefetch" href="https://unpkg.com">
-    <link rel="dns-prefetch" href="https://prod.spline.design">
-    <link rel="modulepreload" href="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js" as="script" crossorigin fetchpriority="high">
-    <link rel="preload" as="fetch" href="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode" type="application/octet-stream" crossorigin fetchpriority="high">
-    <script type="module" fetchpriority="high" src="https://unpkg.com/@splinetool/viewer@1.9.82/build/spline-viewer.js"></script>
+    <!-- Spline robot: SELF-HOSTED on same origin (GitHub Pages) - no external CDN, fastest load -->
+    <link rel="modulepreload" href="viewer/spline-viewer.js" fetchpriority="high">
+    <link rel="preload" as="fetch" href="viewer/robot-scene.splinecode" type="application/octet-stream" fetchpriority="high">
+    <script type="module" fetchpriority="high" src="viewer/spline-viewer.js"></script>
 
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="styles.css?v=1796349500">
+    <link rel="stylesheet" href="styles.css?v=1796353200">
     <link rel="preload" as="image" href="images/about-photo.jpg" fetchpriority="high">
 </head>
 <body>
@@ -78,7 +74,7 @@
             <div class="spline-wrapper">
                 <spline-viewer
                     loading-anim-type=""
-                    url="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+                    url="viewer/robot-scene.splinecode"
                     
                 ></spline-viewer>
             </div>
@@ -399,7 +395,7 @@
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
-    <script src="script.js?v=1796349500"></script>
+    <script src="script.js?v=1796353200"></script>
     <script>
     /* ===== Reviews (inline - guaranteed to load) ===== */
     (function(){
