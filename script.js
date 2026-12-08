@@ -13,7 +13,7 @@
 
     // ===== Cursor (desktop only) =====
     if (!isMobile) {
-        document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
+        document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; startCursor(); }, { passive: true });
         var interactiveEls = document.querySelectorAll('a, button, .feature-card, .gallery-item, .stat-clickable, .review-add-btn, .social-link');
         interactiveEls.forEach(el => {
             el.addEventListener('mouseenter', () => cursorRing && cursorRing.classList.add('hover'));
@@ -100,16 +100,21 @@
         if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
     }, { passive: true });
 
-    // ===== Single RAF loop for cursor =====
-    function tick() {
-        if (!isMobile) {
-            cursorDot.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
-            ringX += (mouseX - ringX) * 0.2;
-            ringY += (mouseY - ringY) * 0.2;
-            cursorRing.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
-        }
+    // ===== Cursor RAF loop: runs only while the mouse/ring is moving, then sleeps =====
+    var cursorRunning = false;
+    function startCursor() {
+        if (isMobile || cursorRunning || !cursorDot || !cursorRing) return;
+        cursorRunning = true;
         requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    function tick() {
+        cursorDot.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
+        ringX += (mouseX - ringX) * 0.2;
+        ringY += (mouseY - ringY) * 0.2;
+        cursorRing.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
+        if (Math.abs(mouseX - ringX) < 0.3 && Math.abs(mouseY - ringY) < 0.3) { cursorRunning = false; return; }
+        requestAnimationFrame(tick);
+    }
+    startCursor();
 
 })();
