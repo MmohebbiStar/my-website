@@ -680,14 +680,14 @@ html { scroll-behavior: smooth; }
     transition: transform 0.5s ease;
     background-size: cover;
 }
-/* Parizad: tall narrow card, focus on face+header (top portion of portrait screenshot) */
+/* Parizad: tall narrow card, focus on header+face from top */
 .gallery-img[style*="gallery-parizad"] {
-    background-position: center top;
+    background-position: center 5%;
 }
-/* Toranj: wide card, show arches (top) + courtyard (center) */
+/* Toranj: wide card, show full header (top arches/trees) + courtyard - anchor at very top */
 .gallery-item-hero .gallery-img {
     background-size: cover;
-    background-position: center top;
+    background-position: center 0%;
     height: 100%;
 }
 
@@ -1201,8 +1201,8 @@ html { scroll-behavior: smooth; }
     }
     .gallery-item-wide { grid-column: auto; }
     .gallery-img { height: 100%; }
-    .gallery-item-hero .gallery-img { height: 100%; background-position: center top; }
-    .gallery-img[style*="gallery-parizad"] { background-position: center top; }
+    .gallery-item-hero .gallery-img { height: 100%; background-position: center 0%; }
+    .gallery-img[style*="gallery-parizad"] { background-position: center 5%; }
 
     .features-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1273,8 +1273,8 @@ html { scroll-behavior: smooth; }
     }
     .gallery-item-wide { grid-column: auto; }
     .gallery-img { height: 100%; background-position: center top; }
-    .gallery-item-hero .gallery-img { height: 100%; background-position: center top; }
-    .gallery-img[style*="gallery-parizad"] { background-position: center 8%; }
+    .gallery-item-hero .gallery-img { height: 100%; background-position: center 0%; }
+    .gallery-img[style*="gallery-parizad"] { background-position: center 5%; }
 
     .hero-stats { flex-wrap: wrap; gap: 1rem; }
     .stat-divider { display: none; }
